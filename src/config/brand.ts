@@ -2,6 +2,8 @@ export const brand = {
   name: "MYA",
   tagline: "Find your next world.",
   handle: "@mya.library",
+  instagramUrl: "https://www.instagram.com/mya.library/",
+  founder: "Keshav Jha",
 } as const;
 
 export const exampleQueries = [

@@ -5,7 +5,15 @@ const headline = "There’s a book out there for you. Let’s find it.";
 test("homepage renders the brand and does not invent book data", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(headline);
-  await expect(page.getByText("@mya.library", { exact: true })).toBeVisible();
+  const instagram = page.getByRole("main").getByRole("link", { name: "MYA on Instagram: @mya.library" });
+  await expect(instagram).toBeVisible();
+  await expect(instagram).toHaveAttribute("href", "https://www.instagram.com/mya.library/");
+  await expect(instagram).toHaveAttribute("target", "_blank");
+  await expect(instagram).toHaveAttribute("rel", "noopener noreferrer");
+  await expect(page.getByRole("contentinfo")).toContainText("Founder & CEO: Keshav Jha");
+  const footerInstagram = page.getByRole("contentinfo").getByRole("link", { name: "MYA on Instagram: @mya.library" });
+  await expect(footerInstagram).toHaveAttribute("href", "https://www.instagram.com/mya.library/");
+  await expect(footerInstagram).toHaveText("@mya.library");
   await expect(page.getByRole("heading", { name: "A shelf for every side of you." })).toBeVisible();
   await expect(page.getByRole("link", { name: "Explore Fiction" })).toBeVisible();
   await expect(page.locator(".book-card")).toHaveCount(0);

@@ -7,6 +7,8 @@ describe("MYA configuration", () => {
     expect(brand.name).toBe("MYA");
     expect(brand.tagline).toBe("Find your next world.");
     expect(brand.handle).toBe("@mya.library");
+    expect(brand.instagramUrl).toBe("https://www.instagram.com/mya.library/");
+    expect(brand.founder).toBe("Keshav Jha");
   });
 
   it("uses unique genres and four example queries", () => {

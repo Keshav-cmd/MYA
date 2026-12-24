@@ -1,6 +1,6 @@
 # MYA — Find your next world.
 
-A responsive, dark-academia book-discovery app. Phase 1 provides the foundation and homepage shell. Phase 2 adds real catalog search, discovery, and book details; accounts, AI, and collections remain deferred to their approved phases.
+A responsive book-discovery app with three coordinated visual themes. Phase 1 provides the foundation and homepage shell. Phase 2 adds real catalog search, discovery, and book details; accounts, AI, and collections remain deferred to their approved phases.
 
 ## Requirements
 
@@ -75,6 +75,13 @@ Do not put project secrets in this repository. The publishable Supabase key is b
 - Open Library asks for caching and direct cover URLs; covers are not crawled or hosted by MYA. Its licensing guidance says the Internet Archive asserts no new rights, but existing rights may apply. See [API guidance](https://openlibrary.org/developers/api), [licensing](https://openlibrary.org/developers/licensing), and [covers](https://openlibrary.org/dev/docs/api/covers).
 - `SUPABASE_SECRET_KEY` is optional and server-only. It enables ID/provenance persistence; the legacy `SUPABASE_SERVICE_ROLE_KEY` is also accepted. Do not put either key in a `NEXT_PUBLIC_` variable or commit it.
 - AI keys are not needed for Phase 2. Accounts, shelves, AI recommendations, and collections are still out of scope.
+
+## Themes and design previews
+
+- The header theme switcher is available across the site. Warm Editorial is the default for light devices; Midnight Ink is the default for dark devices; Modernist Café is an optional playful theme. Manual choices are saved in local storage, and “Use device setting” restores the device preference.
+- `/themes` shows the shared switcher, AI discovery, a personal bookshelf, book detail and reader discussion, and a real-cover stress test. AI, shelves, and discussions are clearly labeled mockups only; they do not call AI, save books, or post comments.
+- Semantic theme tokens live in `src/app/themes.css`; theme metadata and the startup script live in `src/config/themes.ts`. The same components and spacing are reused across all three modes. The comparison section scopes each theme independently.
+- Theme mockups hotlink real covers directly from Open Library; the artwork is not copied or hosted by MYA. The live catalog retains its existing provider behavior and provenance.
 
 ## Structure
 

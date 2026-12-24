@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Header } from "@/components/layout/header";
+import { Footer } from "@/components/layout/footer";
 import { DiscoverySearch } from "@/components/discovery-search";
-import { Brand } from "@/components/ui/brand";
 import { Icon } from "@/components/ui/icon";
 import { brand, genres } from "@/config/brand";
 
@@ -45,9 +45,9 @@ export default function HomePage() {
           <div className="section-shell"><div className="section-heading"><div><p className="eyebrow">LESS SCROLLING. MORE SERENDIPITY.</p><h2 id="how-title">A better way to find your next read.</h2></div><span className="section-flourish"><Icon name="sparkles" size={30} /></span></div><div className="steps-grid">{steps.map((step) => <article key={step.number} className="step"><span className="step-number">{step.number}</span><Icon name={step.icon} size={26} /><h3>{step.title}</h3><p>{step.description}</p></article>)}</div></div>
         </section>
 
-        <section className="about-section section-shell" id="about" aria-labelledby="about-title"><div className="about-mark"><Icon name="feather" size={34} /></div><p className="eyebrow">A NOTE FROM MYA</p><h2 id="about-title">The right book doesn’t just fill a shelf.<br /><em>It opens a door.</em></h2><p>MYA is a quieter corner of the internet for people who love getting lost in a good book—and for those still looking for their first one.</p><span className="about-handle">{brand.handle}</span></section>
+        <section className="about-section section-shell" id="about" aria-labelledby="about-title"><div className="about-mark"><Icon name="feather" size={34} /></div><p className="eyebrow">A NOTE FROM MYA</p><h2 id="about-title">The right book doesn’t just fill a shelf.<br /><em>It opens a door.</em></h2><p>MYA is a quieter corner of the internet for people who love getting lost in a good book—and for those still looking for their first one.</p><a className="about-handle" href={brand.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label={`MYA on Instagram: ${brand.handle}`}>{brand.handle}</a></section>
       </main>
-      <footer className="site-footer"><div className="section-shell footer-inner"><Brand compact /><p>{brand.tagline}</p><span>Made for curious minds. © 2026 MYA</span></div></footer>
+      <Footer />
     </>
   );
 }

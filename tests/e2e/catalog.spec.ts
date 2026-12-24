@@ -38,6 +38,8 @@ test("catalog errors are accessible and retryable", async ({ page }) => {
 test("genre navigation opens a real search route", async ({ page }) => {
   await page.route("**/api/catalog/search**", (route) => route.fulfill({ json: searchResponse({ query: "Fiction", genre: "fiction", google: [], openLibrary: [] }) }));
   await page.goto("/discover");
+  await expect(page.getByRole("contentinfo")).toContainText("Founder & CEO: Keshav Jha");
+  await expect(page.getByRole("contentinfo").getByRole("link", { name: "MYA on Instagram: @mya.library" })).toHaveAttribute("href", "https://www.instagram.com/mya.library/");
   await page.getByRole("link", { name: "Explore Fiction" }).click();
   await expect(page).toHaveURL(/\/search\?genre=fiction/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Fiction books");

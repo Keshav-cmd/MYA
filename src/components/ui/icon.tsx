@@ -14,7 +14,16 @@ export type IconName =
   | "chevron"
   | "globe"
   | "feather"
-  | "layers";
+  | "layers"
+  | "sun"
+  | "moon"
+  | "coffee"
+  | "monitor"
+  | "palette"
+  | "message"
+  | "bookmark"
+  | "grid"
+  | "plus";
 
 const paths: Record<IconName, ReactNode> = {
   book: <><path d="M12 6.5C9.5 4.5 6 4 3 5v14c3-1 6.5-.5 9 1.5 2.5-2 6-2.5 9-1.5V5c-3-1-6.5-.5-9 1.5Z" /><path d="M12 6.5v14M6 8.5c1.3-.2 2.6.1 3.8.7M6 12c1.3-.2 2.6.1 3.8.7M14.2 9.2c1.2-.6 2.5-.9 3.8-.7M14.2 12.7c1.2-.6 2.5-.9 3.8-.7" /></>,
@@ -31,6 +40,15 @@ const paths: Record<IconName, ReactNode> = {
   globe: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z" /></>,
   feather: <><path d="M20 4c-5-3-12 0-14 7L4 20l9-2c7-2 10-9 7-14Z" /><path d="m4 20 10-10M8 16h5M12 12V8" /></>,
   layers: <><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5" /></>,
+  sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>,
+  moon: <path d="M20.9 13.1A9 9 0 0 1 10.9 3a9 9 0 1 0 10 10.1Z" />,
+  coffee: <><path d="M4 8h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8ZM17 9h1a3 3 0 0 1 0 6h-1M3 21h16M8 2v3m4-3v3" /></>,
+  monitor: <><rect x="3" y="4" width="18" height="13" rx="2" /><path d="M8 21h8m-4-4v4" /></>,
+  palette: <><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1.5-3.3 1.6 1.6 0 0 1 1.2-2.7H17a4 4 0 0 0 4-4 8 8 0 0 0-9-8Z" /><path d="M7.5 11h.01M9 7.5h.01M13 6.5h.01M16.5 9h.01" strokeWidth="2.5" /></>,
+  message: <><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5 8 8 0 0 1-3.3-.7L4 20l1.7-5.2a8 8 0 0 1-.7-3.3A7.5 7.5 0 0 1 12.5 4 7.5 7.5 0 0 1 20 11.5Z" /><path d="M9 11h7m-7 3h4" /></>,
+  bookmark: <path d="M6 4h12v17l-6-4-6 4V4Z" />,
+  grid: <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></>,
+  plus: <path d="M12 5v14M5 12h14" />,
 };
 
 export function Icon({ name, size = 20, ...props }: SVGProps<SVGSVGElement> & { name: IconName; size?: number }) {
